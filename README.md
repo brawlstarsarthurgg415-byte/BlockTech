@@ -40,7 +40,8 @@ Requires JDK 21 and Gradle 8.12.1 or compatible.
 gradle build
 ```
 
-The mod JAR is generated in `build/libs/`.
+The mod JAR is generated in `build/libs/`. GitHub Actions also builds the branch on every push
+and supports manual runs from the repository's Actions tab.
 
 ## Planned milestones
 
