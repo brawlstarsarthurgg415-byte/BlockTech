@@ -1,0 +1,7 @@
+{
+  "id": "smart_bulb",
+  "name": "Smart Bulb",
+  "category": "smart_home",
+  "compatibleSystems": ["blocktech_home"],
+  "components": ["bulb_led_array", "bulb_controller", "bulb_wireless_module"]
+}
