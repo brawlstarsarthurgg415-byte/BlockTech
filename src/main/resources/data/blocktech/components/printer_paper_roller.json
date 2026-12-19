@@ -1,0 +1,8 @@
+{
+  "id": "printer_paper_roller",
+  "name": "Paper feed roller",
+  "slot": "paper_roller",
+  "maxDurability": 400,
+  "replaceable": true,
+  "upgrades": ["grip_roller"]
+}
