@@ -3,5 +3,13 @@
   "block.blocktech.computer": "BlockTech Computer",
   "block.blocktech.smart_home_panel": "BlockTech Smart Home Panel",
   "block.blocktech.house_mapper": "BlockTech House Mapper",
+  "block.blocktech.router": "Wi-Fi Router",
+  "block.blocktech.smart_bulb": "Smart Bulb",
+  "block.blocktech.smart_speaker": "Smart Speaker",
+  "block.blocktech.security_camera": "Security Camera",
+  "block.blocktech.smart_plug": "Smart Plug",
+  "block.blocktech.smart_thermostat": "Smart Thermostat",
+  "block.blocktech.smart_doorbell": "Smart Doorbell",
+  "block.blocktech.smart_display": "Smart Display",
   "itemGroup.blocktech.devices": "BlockTech"
 }
