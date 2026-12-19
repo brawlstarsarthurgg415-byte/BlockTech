@@ -1,0 +1,8 @@
+{
+  "id": "printer_cartridge_color",
+  "name": "Color ink cartridge",
+  "slot": "ink_color",
+  "maxDurability": 100,
+  "replaceable": true,
+  "upgrades": ["high_capacity_color_cartridge"]
+}
