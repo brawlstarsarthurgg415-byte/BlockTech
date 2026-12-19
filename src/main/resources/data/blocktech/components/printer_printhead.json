@@ -1,0 +1,8 @@
+{
+  "id": "printer_printhead",
+  "name": "Print head",
+  "slot": "printhead",
+  "maxDurability": 500,
+  "replaceable": true,
+  "upgrades": ["precision_printhead"]
+}
