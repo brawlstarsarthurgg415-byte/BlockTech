@@ -1,0 +1,8 @@
+{
+  "id": "bulb_led_array",
+  "name": "LED array",
+  "slot": "led_array",
+  "maxDurability": 1200,
+  "replaceable": true,
+  "upgrades": ["rgb_led_array", "high_efficiency_led_array"]
+}
