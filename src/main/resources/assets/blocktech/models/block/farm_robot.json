@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/block",
+  "parent": "minecraft:block/gray_concrete",
   "textures": {
     "particle": "minecraft:block/iron_block",
     "body": "minecraft:block/light_blue_concrete",
