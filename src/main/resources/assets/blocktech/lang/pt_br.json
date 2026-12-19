@@ -1,5 +1,7 @@
 {
   "block.blocktech.computer": "Computador BlockTech",
   "block.blocktech.television": "Televisão BlockTech",
+  "block.blocktech.smart_home_panel": "Painel da Casa Inteligente",
+  "block.blocktech.house_mapper": "Mapeador de Casa",
   "itemGroup.blocktech.devices": "BlockTech"
 }
