@@ -1,5 +1,6 @@
 package com.blocktech;
 
+import com.blocktech.device.DeviceCatalog;
 import com.blocktech.registry.ModBlocks;
 import com.blocktech.system.DeviceSystemManager;
 import net.fabricmc.api.ModInitializer;
@@ -14,6 +15,7 @@ public final class BlockTech implements ModInitializer {
     public void onInitialize() {
         ModBlocks.initialize();
         new DeviceSystemManager().initialize();
+        new DeviceCatalog().initialize();
         LOGGER.info("BlockTech device platform initialized.");
     }
 }
