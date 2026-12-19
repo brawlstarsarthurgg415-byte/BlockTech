@@ -5,6 +5,14 @@ import com.blocktech.block.ComputerBlock;
 import com.blocktech.block.HouseMapperBlock;
 import com.blocktech.block.SmartHomePanelBlock;
 import com.blocktech.block.TelevisionBlock;
+import com.blocktech.block.SmartDisplayBlock;
+import com.blocktech.block.SmartDoorbellBlock;
+import com.blocktech.block.ThermostatBlock;
+import com.blocktech.block.SmartPlugBlock;
+import com.blocktech.block.SecurityCameraBlock;
+import com.blocktech.block.SmartSpeakerBlock;
+import com.blocktech.block.SmartBulbBlock;
+import com.blocktech.block.RouterBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -17,6 +25,14 @@ public final class ModBlocks {
     public static final Block COMPUTER = register("computer", new ComputerBlock());
     public static final Block SMART_HOME_PANEL = register("smart_home_panel", new SmartHomePanelBlock());
     public static final Block HOUSE_MAPPER = register("house_mapper", new HouseMapperBlock());
+    public static final Block ROUTER = register("router", new RouterBlock());
+    public static final Block SMART_BULB = register("smart_bulb", new SmartBulbBlock());
+    public static final Block SMART_SPEAKER = register("smart_speaker", new SmartSpeakerBlock());
+    public static final Block SECURITY_CAMERA = register("security_camera", new SecurityCameraBlock());
+    public static final Block SMART_PLUG = register("smart_plug", new SmartPlugBlock());
+    public static final Block SMART_THERMOSTAT = register("smart_thermostat", new ThermostatBlock());
+    public static final Block SMART_DOORBELL = register("smart_doorbell", new SmartDoorbellBlock());
+    public static final Block SMART_DISPLAY = register("smart_display", new SmartDisplayBlock());
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(BlockTech.MOD_ID, name);
