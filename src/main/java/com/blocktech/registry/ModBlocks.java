@@ -5,6 +5,11 @@ import com.blocktech.block.ComputerBlock;
 import com.blocktech.block.HouseMapperBlock;
 import com.blocktech.block.SmartHomePanelBlock;
 import com.blocktech.block.TelevisionBlock;
+import com.blocktech.block.SmartLockBlock;
+import com.blocktech.block.PetFeederBlock;
+import com.blocktech.block.FloodlightCameraBlock;
+import com.blocktech.block.SmokeAlarmBlock;
+import com.blocktech.block.MotionSensorBlock;
 import com.blocktech.block.SmartDisplayBlock;
 import com.blocktech.block.SmartDoorbellBlock;
 import com.blocktech.block.ThermostatBlock;
@@ -33,6 +38,11 @@ public final class ModBlocks {
     public static final Block SMART_THERMOSTAT = register("smart_thermostat", new ThermostatBlock());
     public static final Block SMART_DOORBELL = register("smart_doorbell", new SmartDoorbellBlock());
     public static final Block SMART_DISPLAY = register("smart_display", new SmartDisplayBlock());
+    public static final Block MOTION_SENSOR = register("motion_sensor", new MotionSensorBlock());
+    public static final Block SMART_SMOKE_ALARM = register("smart_smoke_alarm", new SmokeAlarmBlock());
+    public static final Block FLOODLIGHT_CAMERA = register("floodlight_camera", new FloodlightCameraBlock());
+    public static final Block SMART_PET_FEEDER = register("smart_pet_feeder", new PetFeederBlock());
+    public static final Block SMART_LOCK = register("smart_lock", new SmartLockBlock());
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(BlockTech.MOD_ID, name);
