@@ -11,5 +11,10 @@
   "block.blocktech.smart_thermostat": "Termostato Inteligente",
   "block.blocktech.smart_doorbell": "Campainha Inteligente",
   "block.blocktech.smart_display": "Tela Inteligente",
+  "block.blocktech.motion_sensor": "Sensor de Movimento",
+  "block.blocktech.smart_smoke_alarm": "Alarme de Fumaça Inteligente",
+  "block.blocktech.floodlight_camera": "Câmera com Refletor",
+  "block.blocktech.smart_pet_feeder": "Alimentador Inteligente",
+  "block.blocktech.smart_lock": "Fechadura Inteligente",
   "itemGroup.blocktech.devices": "BlockTech"
 }
