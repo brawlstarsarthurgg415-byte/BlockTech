@@ -1,6 +1,7 @@
 package com.blocktech;
 
 import com.blocktech.device.DeviceCatalog;
+import com.blocktech.registry.ModBlockEntities;
 import com.blocktech.registry.ModBlocks;
 import com.blocktech.registry.ModItemGroups;
 import com.blocktech.system.DeviceSystemManager;
@@ -15,6 +16,7 @@ public final class BlockTech implements ModInitializer {
     @Override
     public void onInitialize() {
         ModBlocks.initialize();
+        ModBlockEntities.initialize();
         ModItemGroups.initialize();
         new DeviceSystemManager().initialize();
         new DeviceCatalog().initialize();

@@ -1,9 +1,9 @@
 {
   "textures": {
-    "case": "blocktech:block/computer",
-    "screen": "blocktech:block/computer",
-    "keys": "blocktech:block/computer",
-    "particle": "blocktech:block/computer"
+    "case": "minecraft:block/light_gray_concrete",
+    "screen": "minecraft:block/black_concrete",
+    "keys": "minecraft:block/gray_concrete",
+    "particle": "minecraft:block/light_gray_concrete"
   },
   "elements": [
     {

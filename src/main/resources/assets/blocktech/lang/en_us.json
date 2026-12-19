@@ -16,5 +16,6 @@
   "block.blocktech.floodlight_camera": "Floodlight Camera",
   "block.blocktech.smart_pet_feeder": "Smart Pet Feeder",
   "block.blocktech.smart_lock": "Smart Lock",
+  "block.blocktech.farm_robot": "BlockTech Farm Robot",
   "itemGroup.blocktech.devices": "BlockTech"
 }

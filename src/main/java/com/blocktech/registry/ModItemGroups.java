@@ -34,6 +34,7 @@ public final class ModItemGroups {
                 entries.add(ModBlocks.FLOODLIGHT_CAMERA);
                 entries.add(ModBlocks.SMART_PET_FEEDER);
                 entries.add(ModBlocks.SMART_LOCK);
+                entries.add(ModBlocks.FARM_ROBOT);
             })
             .build()
     );

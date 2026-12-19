@@ -16,5 +16,6 @@
   "block.blocktech.floodlight_camera": "Câmera com Refletor",
   "block.blocktech.smart_pet_feeder": "Alimentador Inteligente",
   "block.blocktech.smart_lock": "Fechadura Inteligente",
+  "block.blocktech.farm_robot": "Robô Agrícola BlockTech",
   "itemGroup.blocktech.devices": "BlockTech"
 }

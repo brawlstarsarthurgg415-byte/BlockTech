@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"blocktech:block/motion_sensor"}}}
+{"variants":{"powered=false":{"model":"blocktech:block/motion_sensor"},"powered=true":{"model":"blocktech:block/motion_sensor"}}}

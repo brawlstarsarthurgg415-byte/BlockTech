@@ -2,6 +2,7 @@ package com.blocktech.registry;
 
 import com.blocktech.BlockTech;
 import com.blocktech.block.ComputerBlock;
+import com.blocktech.block.FarmRobotBlock;
 import com.blocktech.block.HouseMapperBlock;
 import com.blocktech.block.SmartHomePanelBlock;
 import com.blocktech.block.TelevisionBlock;
@@ -43,6 +44,7 @@ public final class ModBlocks {
     public static final Block FLOODLIGHT_CAMERA = register("floodlight_camera", new FloodlightCameraBlock());
     public static final Block SMART_PET_FEEDER = register("smart_pet_feeder", new PetFeederBlock());
     public static final Block SMART_LOCK = register("smart_lock", new SmartLockBlock());
+    public static final Block FARM_ROBOT = register("farm_robot", new FarmRobotBlock());
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(BlockTech.MOD_ID, name);
