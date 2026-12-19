@@ -1,0 +1,8 @@
+{
+  "id": "bulb_wireless_module",
+  "name": "Wireless module",
+  "slot": "wireless",
+  "maxDurability": 700,
+  "replaceable": true,
+  "upgrades": ["long_range_wireless_module"]
+}
