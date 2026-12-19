@@ -29,13 +29,16 @@ public final class ModItemGroups {
                 entries.add(ModBlocks.SMART_THERMOSTAT);
                 entries.add(ModBlocks.SMART_DOORBELL);
                 entries.add(ModBlocks.SMART_DISPLAY);
+                entries.add(ModBlocks.MOTION_SENSOR);
+                entries.add(ModBlocks.SMART_SMOKE_ALARM);
+                entries.add(ModBlocks.FLOODLIGHT_CAMERA);
+                entries.add(ModBlocks.SMART_PET_FEEDER);
+                entries.add(ModBlocks.SMART_LOCK);
             })
             .build()
     );
-
     public static void initialize() {
         BlockTech.LOGGER.info("Registered the BlockTech creative tab.");
     }
-
     private ModItemGroups() {}
 }
