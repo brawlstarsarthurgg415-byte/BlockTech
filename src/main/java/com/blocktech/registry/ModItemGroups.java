@@ -14,13 +14,21 @@ public final class ModItemGroups {
         Registries.ITEM_GROUP,
         Identifier.of(BlockTech.MOD_ID, "devices"),
         FabricItemGroup.builder()
-            .icon(() -> new ItemStack(ModBlocks.SMART_HOME_PANEL))
+            .icon(() -> new ItemStack(ModBlocks.ROUTER))
             .displayName(Text.translatable("itemGroup.blocktech.devices"))
             .entries((context, entries) -> {
                 entries.add(ModBlocks.COMPUTER);
                 entries.add(ModBlocks.TELEVISION);
                 entries.add(ModBlocks.SMART_HOME_PANEL);
                 entries.add(ModBlocks.HOUSE_MAPPER);
+                entries.add(ModBlocks.ROUTER);
+                entries.add(ModBlocks.SMART_BULB);
+                entries.add(ModBlocks.SMART_SPEAKER);
+                entries.add(ModBlocks.SECURITY_CAMERA);
+                entries.add(ModBlocks.SMART_PLUG);
+                entries.add(ModBlocks.SMART_THERMOSTAT);
+                entries.add(ModBlocks.SMART_DOORBELL);
+                entries.add(ModBlocks.SMART_DISPLAY);
             })
             .build()
     );
