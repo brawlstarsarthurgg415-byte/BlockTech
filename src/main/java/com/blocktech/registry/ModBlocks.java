@@ -1,6 +1,7 @@
 package com.blocktech.registry;
 
 import com.blocktech.BlockTech;
+import com.blocktech.block.ApplianceBlock;
 import com.blocktech.block.ComputerBlock;
 import com.blocktech.block.FarmRobotBlock;
 import com.blocktech.block.HouseMapperBlock;
@@ -32,6 +33,7 @@ public final class ModBlocks {
     public static final Block COMPUTER = register("computer", new ComputerBlock());
     public static final Block SMART_HOME_PANEL = register("smart_home_panel", new SmartHomePanelBlock());
     public static final Block HOUSE_MAPPER = register("house_mapper", new HouseMapperBlock());
+    public static final Block HOUSE_LINKER = register("house_linker", new ApplianceBlock("Vinculador de Casa", AbstractBlock.Settings.create().strength(2.5f).requiresTool()));
     public static final Block ROUTER = register("router", new RouterBlock());
     public static final Block SMART_BULB = register("smart_bulb", new SmartBulbBlock());
     public static final Block SMART_SPEAKER = register("smart_speaker", new SmartSpeakerBlock());
@@ -46,6 +48,12 @@ public final class ModBlocks {
     public static final Block SMART_PET_FEEDER = register("smart_pet_feeder", new PetFeederBlock());
     public static final Block SMART_LOCK = register("smart_lock", new SmartLockBlock());
     public static final Block FARM_ROBOT = register("farm_robot", new FarmRobotBlock(AbstractBlock.Settings.create().strength(3.0f).requiresTool()));
+
+    public static final Block PRINTER = register("printer", new ApplianceBlock("Impressora 3D inteligente", AbstractBlock.Settings.create().strength(2.5f).requiresTool()));
+    public static final Block SMART_FRIDGE = register("smart_fridge", new ApplianceBlock("Geladeira Inteligente", AbstractBlock.Settings.create().strength(3.0f).requiresTool()));
+    public static final Block SMART_STOVE = register("smart_stove", new ApplianceBlock("Fogão Inteligente", AbstractBlock.Settings.create().strength(3.0f).requiresTool()));
+    public static final Block SMART_WASHER = register("smart_washer", new ApplianceBlock("Lavadora Inteligente", AbstractBlock.Settings.create().strength(3.0f).requiresTool()));
+    public static final Block WATER_DISPENSER = register("water_dispenser", new ApplianceBlock("Bebedouro Inteligente", AbstractBlock.Settings.create().strength(2.0f).requiresTool()));
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(BlockTech.MOD_ID, name);

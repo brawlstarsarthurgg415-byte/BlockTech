@@ -21,6 +21,7 @@ public final class ModItemGroups {
                 entries.add(ModBlocks.TELEVISION);
                 entries.add(ModBlocks.SMART_HOME_PANEL);
                 entries.add(ModBlocks.HOUSE_MAPPER);
+                entries.add(ModBlocks.HOUSE_LINKER);
                 entries.add(ModBlocks.ROUTER);
                 entries.add(ModBlocks.SMART_BULB);
                 entries.add(ModBlocks.SMART_SPEAKER);
@@ -35,11 +36,18 @@ public final class ModItemGroups {
                 entries.add(ModBlocks.SMART_PET_FEEDER);
                 entries.add(ModBlocks.SMART_LOCK);
                 entries.add(ModBlocks.FARM_ROBOT);
+                entries.add(ModBlocks.PRINTER);
+                entries.add(ModBlocks.SMART_FRIDGE);
+                entries.add(ModBlocks.SMART_STOVE);
+                entries.add(ModBlocks.SMART_WASHER);
+                entries.add(ModBlocks.WATER_DISPENSER);
             })
             .build()
     );
+
     public static void initialize() {
         BlockTech.LOGGER.info("Registered the BlockTech creative tab.");
     }
+
     private ModItemGroups() {}
 }
