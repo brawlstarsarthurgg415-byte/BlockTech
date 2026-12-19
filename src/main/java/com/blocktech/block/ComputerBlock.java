@@ -1,6 +1,7 @@
 package com.blocktech.block;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
@@ -10,7 +11,7 @@ import net.minecraft.world.World;
 import net.minecraft.util.math.BlockPos;
 
 public class ComputerBlock extends Block {
-    public ComputerBlock() { super(Settings.create().strength(2.5f).requiresTool()); }
+    public ComputerBlock() { super(AbstractBlock.Settings.create().strength(2.5f).requiresTool()); }
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
