@@ -11,5 +11,10 @@
   "block.blocktech.smart_thermostat": "Smart Thermostat",
   "block.blocktech.smart_doorbell": "Smart Doorbell",
   "block.blocktech.smart_display": "Smart Display",
+  "block.blocktech.motion_sensor": "Motion Sensor",
+  "block.blocktech.smart_smoke_alarm": "Smart Smoke Alarm",
+  "block.blocktech.floodlight_camera": "Floodlight Camera",
+  "block.blocktech.smart_pet_feeder": "Smart Pet Feeder",
+  "block.blocktech.smart_lock": "Smart Lock",
   "itemGroup.blocktech.devices": "BlockTech"
 }
