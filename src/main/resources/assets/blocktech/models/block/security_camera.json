@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/gray_concrete",
+  "textures": {
+    "particle": "minecraft:block/white_concrete"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "minecraft:block/white_concrete"
+        },
+        "up": {
+          "texture": "minecraft:block/black_concrete"
+        },
+        "north": {
+          "texture": "minecraft:block/black_concrete"
+        },
+        "south": {
+          "texture": "minecraft:block/light_gray_concrete"
+        },
+        "east": {
+          "texture": "minecraft:block/white_concrete"
+        },
+        "west": {
+          "texture": "minecraft:block/white_concrete"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        1
+      ],
+      "to": [
+        12,
+        10,
+        2
+      ],
+      "faces": {
+        "down": {
+          "texture": "minecraft:block/light_gray_concrete"
+        },
+        "up": {
+          "texture": "minecraft:block/black_concrete"
+        },
+        "north": {
+          "texture": "minecraft:block/black_concrete"
+        },
+        "south": {
+          "texture": "minecraft:block/light_gray_concrete"
+        },
+        "east": {
+          "texture": "minecraft:block/light_gray_concrete"
+        },
+        "west": {
+          "texture": "minecraft:block/light_gray_concrete"
+        }
+      }
+    }
+  ]
+}

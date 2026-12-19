@@ -1,0 +1,7 @@
+{
+  "id": "smartphone",
+  "name": "Smartphone",
+  "category": "mobile",
+  "compatibleSystems": ["blocktech_mobile"],
+  "components": ["phone_display", "phone_battery", "phone_camera", "phone_mainboard", "phone_storage"]
+}

@@ -1,7 +1,7 @@
 name: Build BlockTech
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, feature/device-os-foundation ]
   pull_request:
   workflow_dispatch:
 

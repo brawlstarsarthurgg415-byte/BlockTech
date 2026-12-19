@@ -1,0 +1,8 @@
+{
+  "id": "phone_display",
+  "name": "Display",
+  "slot": "display",
+  "maxDurability": 700,
+  "replaceable": true,
+  "upgrades": ["oled_display"]
+}

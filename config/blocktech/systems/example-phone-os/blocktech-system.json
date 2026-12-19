@@ -1,0 +1,17 @@
+{
+  "id": "example_phone_os",
+  "name": "Example Phone OS",
+  "version": "1.0.0",
+  "devices": ["phone", "tablet"],
+  "entryScreen": "home",
+  "dependencies": [
+    {
+      "id": "blocktech_ui",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "device.display",
+    "device.storage"
+  ]
+}

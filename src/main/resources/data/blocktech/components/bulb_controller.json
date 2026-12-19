@@ -1,0 +1,8 @@
+{
+  "id": "bulb_controller",
+  "name": "Bulb controller",
+  "slot": "controller",
+  "maxDurability": 900,
+  "replaceable": true,
+  "upgrades": ["smart_bulb_controller"]
+}

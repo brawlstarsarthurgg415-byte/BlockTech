@@ -1,0 +1,16 @@
+{
+  "id": "inkjet_printer",
+  "name": "Inkjet Printer",
+  "category": "office",
+  "compatibleSystems": ["blocktech_desktop", "blocktech_home"],
+  "components": [
+    "printer_cartridge_black",
+    "printer_cartridge_color",
+    "printer_printhead",
+    "printer_nozzle",
+    "printer_wiper",
+    "printer_paper_roller",
+    "printer_feed_motor",
+    "printer_controller"
+  ]
+}

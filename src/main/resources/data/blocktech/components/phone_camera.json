@@ -1,0 +1,8 @@
+{
+  "id": "phone_camera",
+  "name": "Camera module",
+  "slot": "camera",
+  "maxDurability": 600,
+  "replaceable": true,
+  "upgrades": ["high_resolution_camera"]
+}

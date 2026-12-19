@@ -1,0 +1,8 @@
+{
+  "id": "printer_feed_motor",
+  "name": "Feed motor",
+  "slot": "feed_motor",
+  "maxDurability": 600,
+  "replaceable": true,
+  "upgrades": ["quiet_feed_motor"]
+}

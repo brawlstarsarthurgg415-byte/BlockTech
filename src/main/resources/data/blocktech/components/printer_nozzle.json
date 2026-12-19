@@ -1,0 +1,8 @@
+{
+  "id": "printer_nozzle",
+  "name": "Print nozzle",
+  "slot": "nozzle",
+  "maxDurability": 250,
+  "replaceable": true,
+  "upgrades": ["fine_nozzle"]
+}

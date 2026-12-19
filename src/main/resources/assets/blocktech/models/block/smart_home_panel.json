@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/iron_block",
+  "textures": {"particle":"minecraft:block/iron_block","down":"minecraft:block/gray_concrete","up":"minecraft:block/light_blue_concrete","north":"minecraft:block/light_blue_concrete","south":"minecraft:block/black_concrete","east":"minecraft:block/gray_concrete","west":"minecraft:block/gray_concrete"},
+  "elements": [
+    {"from":[2,0,2],"to":[14,13,14],"faces":{"down":{"texture":"#down"},"up":{"texture":"#up"},"north":{"texture":"#north"},"south":{"texture":"#south"},"east":{"texture":"#east"},"west":{"texture":"#west"}}},
+    {"from":[4,3,1.5],"to":[12,10,2],"faces":{"north":{"texture":"minecraft:block/black_concrete"},"south":{"texture":"minecraft:block/black_concrete"},"east":{"texture":"minecraft:block/black_concrete"},"west":{"texture":"minecraft:block/black_concrete"},"up":{"texture":"minecraft:block/black_concrete"},"down":{"texture":"minecraft:block/black_concrete"}}}
+  ]
+}

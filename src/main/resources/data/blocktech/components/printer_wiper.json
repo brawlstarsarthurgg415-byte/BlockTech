@@ -1,0 +1,8 @@
+{
+  "id": "printer_wiper",
+  "name": "Printhead wiper",
+  "slot": "wiper",
+  "maxDurability": 180,
+  "replaceable": true,
+  "upgrades": []
+}

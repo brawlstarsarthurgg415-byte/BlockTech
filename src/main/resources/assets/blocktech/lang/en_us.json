@@ -1,4 +1,27 @@
 {
+  "block.blocktech.computer": "BlockTech Computer",
   "block.blocktech.television": "BlockTech Television",
-  "block.blocktech.computer": "BlockTech Computer"
+  "block.blocktech.smart_home_panel": "Smart Home Panel",
+  "block.blocktech.house_mapper": "House Mapper",
+  "block.blocktech.house_linker": "House Linker",
+  "block.blocktech.router": "Wi-Fi Router",
+  "block.blocktech.smart_bulb": "Smart Bulb",
+  "block.blocktech.smart_speaker": "Smart Speaker",
+  "block.blocktech.security_camera": "Security Camera",
+  "block.blocktech.smart_plug": "Smart Plug",
+  "block.blocktech.smart_thermostat": "Smart Thermostat",
+  "block.blocktech.smart_doorbell": "Smart Doorbell",
+  "block.blocktech.smart_display": "Smart Display",
+  "block.blocktech.motion_sensor": "Motion Sensor",
+  "block.blocktech.smart_smoke_alarm": "Smart Smoke Alarm",
+  "block.blocktech.floodlight_camera": "Floodlight Camera",
+  "block.blocktech.smart_pet_feeder": "Smart Pet Feeder",
+  "block.blocktech.smart_lock": "Smart Lock",
+  "block.blocktech.farm_robot": "BlockTech Robot",
+  "block.blocktech.printer": "Smart 3D Printer",
+  "block.blocktech.smart_fridge": "Smart Fridge",
+  "block.blocktech.smart_stove": "Smart Stove",
+  "block.blocktech.smart_washer": "Smart Washer",
+  "block.blocktech.water_dispenser": "Smart Water Dispenser",
+  "itemGroup.blocktech.devices": "BlockTech"
 }
