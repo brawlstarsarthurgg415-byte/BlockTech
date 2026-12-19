@@ -1,0 +1,8 @@
+{
+  "id": "printer_controller",
+  "name": "Printer controller board",
+  "slot": "controller",
+  "maxDurability": 800,
+  "replaceable": true,
+  "upgrades": ["advanced_printer_controller"]
+}
