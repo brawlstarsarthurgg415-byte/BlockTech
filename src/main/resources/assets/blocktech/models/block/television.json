@@ -1,9 +1,9 @@
 {
   "textures": {
-    "case": "minecraft:block/black_concrete",
-    "screen": "minecraft:block/light_blue_stained_glass",
-    "stand": "minecraft:block/gray_concrete",
-    "particle": "minecraft:block/black_concrete"
+    "case": "blocktech:block/television",
+    "screen": "blocktech:block/television",
+    "stand": "blocktech:block/television",
+    "particle": "blocktech:block/television"
   },
   "elements": [
     {
