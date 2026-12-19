@@ -1,0 +1,1 @@
+{"id":"phone_storage","name":"Internal storage","slot":"storage","maxDurability":1000,"replaceable":true,"upgrades":["expanded_storage"]}
