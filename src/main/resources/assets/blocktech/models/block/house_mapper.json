@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {"particle":"minecraft:block/iron_block","down":"minecraft:block/gray_concrete","up":"minecraft:block/white_concrete","north":"minecraft:block/purple_concrete","south":"minecraft:block/gray_concrete","east":"minecraft:block/gray_concrete","west":"minecraft:block/gray_concrete"},
+  "elements": [
+    {"from":[1,0,1],"to":[15,5,15],"faces":{"down":{"texture":"#down"},"up":{"texture":"#up"},"north":{"texture":"#north"},"south":{"texture":"#south"},"east":{"texture":"#east"},"west":{"texture":"#west"}}},
+    {"from":[4,5,4],"to":[12,13,12],"faces":{"down":{"texture":"minecraft:block/gray_concrete"},"up":{"texture":"minecraft:block/purple_concrete"},"north":{"texture":"minecraft:block/purple_concrete"},"south":{"texture":"minecraft:block/purple_concrete"},"east":{"texture":"minecraft:block/purple_concrete"},"west":{"texture":"minecraft:block/purple_concrete"}}}
+  ]
+}
