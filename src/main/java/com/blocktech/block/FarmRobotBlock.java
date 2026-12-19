@@ -2,6 +2,7 @@ package com.blocktech.block;
 
 import com.blocktech.block.entity.FarmRobotBlockEntity;
 import com.blocktech.registry.ModBlockEntities;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -15,11 +16,10 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.mojang.serialization.MapCodec;
 
 public class FarmRobotBlock extends BlockWithEntity {
-    public FarmRobotBlock() {
-        super(AbstractBlock.Settings.create().strength(3.0f).requiresTool());
+    public FarmRobotBlock(AbstractBlock.Settings settings) {
+        super(settings);
     }
 
     @Override
