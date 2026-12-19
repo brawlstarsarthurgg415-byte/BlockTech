@@ -20,6 +20,7 @@ import com.blocktech.block.SmartSpeakerBlock;
 import com.blocktech.block.SmartBulbBlock;
 import com.blocktech.block.RouterBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -44,7 +45,7 @@ public final class ModBlocks {
     public static final Block FLOODLIGHT_CAMERA = register("floodlight_camera", new FloodlightCameraBlock());
     public static final Block SMART_PET_FEEDER = register("smart_pet_feeder", new PetFeederBlock());
     public static final Block SMART_LOCK = register("smart_lock", new SmartLockBlock());
-    public static final Block FARM_ROBOT = register("farm_robot", new FarmRobotBlock());
+    public static final Block FARM_ROBOT = register("farm_robot", new FarmRobotBlock(AbstractBlock.Settings.create().strength(3.0f).requiresTool()));
 
     private static Block register(String name, Block block) {
         Identifier id = Identifier.of(BlockTech.MOD_ID, name);
