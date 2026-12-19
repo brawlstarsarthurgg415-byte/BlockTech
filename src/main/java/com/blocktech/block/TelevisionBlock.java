@@ -15,9 +15,11 @@ public class TelevisionBlock extends Block {
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (player.isSneaking()) return ActionResult.SUCCESS;
         if (!world.isClient) {
-            player.sendMessage(Text.literal("BlockTech TV - media player planned for a future build."), false);
-            player.sendMessage(Text.literal("Planned media folder: .minecraft/config/blocktech/videos"), false);
+            player.sendMessage(Text.literal("§dBlockTech • Televisão"), false);
+            player.sendMessage(Text.literal("§7Use Shift + toque para abrir a central de mídia da TV."), false);
+            player.sendMessage(Text.literal("§7Pasta prevista: .minecraft/config/blocktech/videos"), false);
         }
         return ActionResult.SUCCESS;
     }

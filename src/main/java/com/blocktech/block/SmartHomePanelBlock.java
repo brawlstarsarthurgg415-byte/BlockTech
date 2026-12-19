@@ -12,7 +12,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class SmartHomePanelBlock extends Block {
@@ -24,6 +23,7 @@ public class SmartHomePanelBlock extends Block {
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (player.isSneaking()) return ActionResult.SUCCESS;
         if (!world.isClient) {
             List<String> found = new ArrayList<>();
             BlockPos.iterate(pos.add(-RADIUS, -8, -RADIUS), pos.add(RADIUS, 8, RADIUS)).forEach(check -> {
@@ -40,7 +40,6 @@ public class SmartHomePanelBlock extends Block {
             player.sendMessage(Text.literal("§aDispositivos BlockTech encontrados: " + found.size()), false);
             if (found.isEmpty()) player.sendMessage(Text.literal("§7Nenhum dispositivo compatível por perto."), false);
             else found.forEach(line -> player.sendMessage(Text.literal("§f• " + line), false));
-            player.sendMessage(Text.literal("§8Controle remoto de energia e automações será conectado aos dispositivos nas próximas etapas."), false);
         }
         return ActionResult.SUCCESS;
     }

@@ -15,9 +15,10 @@ public class ComputerBlock extends Block {
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (player.isSneaking()) return ActionResult.SUCCESS;
         if (!world.isClient) {
-            player.sendMessage(Text.literal("BlockTech Computer - desktop interface planned for a future build."), false);
-            player.sendMessage(Text.literal("Android browser bridge is not implemented yet."), false);
+            player.sendMessage(Text.literal("§bBlockTech • Computador"), false);
+            player.sendMessage(Text.literal("§7Use Shift + toque para abrir a interface do computador."), false);
         }
         return ActionResult.SUCCESS;
     }

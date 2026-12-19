@@ -3,12 +3,15 @@
   "id": "blocktech",
   "version": "${version}",
   "name": "BlockTech",
-  "description": "Interactive televisions and computers for Minecraft.",
+  "description": "Interactive computers, televisions and smart devices for Minecraft.",
   "authors": ["BlockTech Team"],
   "contact": {"sources": "https://github.com/brawlstarsarthurgg415-byte/BlockTech"},
   "license": "MIT",
   "environment": "*",
-  "entrypoints": {"main": ["com.blocktech.BlockTech"]},
+  "entrypoints": {
+    "main": ["com.blocktech.BlockTech"],
+    "client": ["com.blocktech.client.BlockTechClient"]
+  },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",
