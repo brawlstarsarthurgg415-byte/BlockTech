@@ -1,4 +1,5 @@
 {
   "block.blocktech.television": "BlockTech Television",
-  "block.blocktech.computer": "BlockTech Computer"
+  "block.blocktech.computer": "BlockTech Computer",
+  "itemGroup.blocktech.devices": "BlockTech"
 }
