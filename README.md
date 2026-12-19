@@ -1,38 +1,46 @@
 # BlockTech
 
-BlockTech is a Fabric mod for Minecraft Java 1.21.1, built with Java 21. It adds technology-themed blocks and the foundation for interactive devices and smart-home systems.
+Fabric mod for Minecraft Java 1.21.1 / Java 21.
 
-## Current in-game blocks
+## Creative tab: BlockTech
 
-All four blocks are registered in the **BlockTech** creative tab:
+Current catalog (17 blocks):
+- Computer
+- Television
+- Smart Home Panel
+- House Mapper
+- Wi-Fi Router
+- Smart Bulb
+- Smart Speaker
+- Security Camera
+- Smart Plug
+- Smart Thermostat
+- Smart Doorbell
+- Smart Display
+- Motion Sensor
+- Smart Smoke Alarm
+- Floodlight Camera
+- Smart Pet Feeder
+- Smart Lock
 
-- **Computer** — registered computer block. Its desktop/browser interface is not implemented yet.
-- **Television** — registered television block. Media playback is not implemented yet.
-- **Smart Home Panel** — right-click scans a 16-block area around the panel and reports nearby BlockTech devices and their coordinates in chat.
-- **House Mapper** — right-click scans a 25 × 13 × 25 area centered on the mapper and reports the total non-air block count and the six most common block types.
+All items are registered in the BlockTech creative tab. The new device blocks have initial Minecraft blockstate, block-model and item-model JSON resources.
 
-The panel and mapper are first functional prototypes: they perform real world scans, but do not yet show a graphical dashboard, room-by-room floor plan, saved map, remote device controls, or automation editor.
+## Prototype behavior
 
-## Device platform foundation
+- Smart Home Panel: scans a 16-block radius and lists nearby BlockTech devices and coordinates.
+- House Mapper: scans a 25 × 13 × 25 area and reports block counts and the six most common block IDs.
+- Computer, TV, router and other newly added devices are registered prototypes. Their full graphical interfaces, networking, remote controls, sensor automation, lock actuation, feeding logic and media/browser functions are not implemented yet.
 
-- Device and component metadata is loaded from the device and component resource directories.
-- External device-system manifests are discovered from `.minecraft/config/blocktech/systems/`.
-- Manifest discovery is metadata-only. It does not execute arbitrary scripts, JARs, or native code.
+## External 3D model research
 
-## Planned work
-
-- A graphical smart-home dashboard with device status, groups, and automation rules.
-- A visual house map with rooms, floors, and device placement.
-- Functional computer and TV interfaces.
-- Device maintenance, component wear, replacement, and upgrade mechanics.
-- Optional Android integrations only where the launcher provides a supported bridge. A normal Fabric mod cannot directly access the Android gallery or launch a full native browser.
+See [MODEL_CREDITS.md](MODEL_CREDITS.md) for the external smart-home model collection and its CC BY 4.0 attribution terms. The external GLB meshes have not yet been imported or converted; the current block JSON models are prototype geometry and should not be mistaken for those downloaded meshes.
 
 ## Build
 
-Requirements: Java 21 and Gradle 8.12.1.
+Requires Java 21 and Gradle 8.12.1:
 
 ```sh
 gradle build --no-daemon
 ```
 
-The distributable JAR is generated in `build/libs/`.
+Output: `build/libs/`.
