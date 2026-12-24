@@ -5,15 +5,16 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.util.math.BlockPos;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /**
- * Client-side prototype store for the maintenance workbench.
- * This persists UI configuration locally; it does not yet change server-side
- * machine behavior or consume Minecraft inventory items.
+ * Client-local maintenance data, scoped to a device block position.
+ * This does not synchronize with a multiplayer server or consume inventory items.
  */
 public final class DeviceMaintenanceStore {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -27,52 +28,83 @@ public final class DeviceMaintenanceStore {
                 JsonElement parsed = GSON.fromJson(Files.readString(FILE), JsonElement.class);
                 if (parsed != null && parsed.isJsonObject()) return parsed.getAsJsonObject();
             }
-        } catch (Exception ignored) {
-            // A corrupt local settings file should not prevent the client from starting.
+        } catch (Exception exception) {
+            // A damaged local file must not prevent the client from starting.
         }
         return new JsonObject();
     }
 
-    private static JsonObject part(String device, String part) {
-        JsonObject deviceData = root.has(device) && root.get(device).isJsonObject()
-            ? root.getAsJsonObject(device) : new JsonObject();
-        root.add(device, deviceData);
-        JsonObject partData = deviceData.has(part) && deviceData.get(part).isJsonObject()
-            ? deviceData.getAsJsonObject(part) : new JsonObject();
-        deviceData.add(part, partData);
-        if (!partData.has("condition")) partData.addProperty("condition", 100);
-        if (!partData.has("level")) partData.addProperty("level", 0);
-        return partData;
+    private static JsonObject child(JsonObject parent, String key) {
+        JsonObject value = parent.has(key) && parent.get(key).isJsonObject()
+            ? parent.getAsJsonObject(key) : new JsonObject();
+        parent.add(key, value);
+        return value;
     }
 
-    public static int condition(String device, String part) {
-        return Math.max(0, Math.min(100, part(device, part).get("condition").getAsInt()));
+    private static JsonObject partData(String device, String location, String partId) {
+        JsonObject locationData = child(root, location);
+        if (!locationData.has(device) && root.has(device) && root.get(device).isJsonObject()) {
+            // Preserve settings created by the previous device-global prototype.
+            locationData.add(device, root.getAsJsonObject(device).deepCopy());
+        }
+        JsonObject part = child(child(locationData, device), partId);
+        if (!part.has("condition")) part.addProperty("condition", 100);
+        if (!part.has("level")) part.addProperty("level", 0);
+        return part;
     }
 
-    public static int level(String device, String part) {
-        return Math.max(0, Math.min(5, part(device, part).get("level").getAsInt()));
+    private static String locationKey(String dimension, BlockPos pos) {
+        return dimension + "|" + pos.asLong();
     }
 
-    public static void repair(String device, String part) {
-        part(device, part).addProperty("condition", 100);
-        save();
+    public static MaintenancePartState state(String device, String dimension, BlockPos pos, String partId) {
+        JsonObject data = partData(device, locationKey(dimension, pos), partId);
+        return new MaintenancePartState(data.get("condition").getAsInt(), data.get("level").getAsInt());
     }
 
-    public static boolean upgrade(String device, String part) {
-        JsonObject data = part(device, part);
-        int current = data.get("level").getAsInt();
-        if (current >= 5) return false;
-        data.addProperty("level", current + 1);
-        save();
-        return true;
+    public static boolean wear(String device, String dimension, BlockPos pos, String partId, int amount) {
+        MaintenancePartState current = state(device, dimension, pos, partId);
+        if (current.condition() == 0 || amount <= 0) return false;
+        writeState(device, dimension, pos, partId, current.wear(amount));
+        return save();
     }
 
-    private static void save() {
+    public static boolean repair(String device, String dimension, BlockPos pos, String partId) {
+        MaintenancePartState current = state(device, dimension, pos, partId);
+        if (!current.needsRepair()) return false;
+        writeState(device, dimension, pos, partId, current.repair());
+        return save();
+    }
+
+    public static boolean upgrade(String device, String dimension, BlockPos pos, String partId) {
+        MaintenancePartState current = state(device, dimension, pos, partId);
+        if (!current.canUpgrade()) return false;
+        writeState(device, dimension, pos, partId, current.upgrade());
+        return save();
+    }
+
+    private static void writeState(String device, String dimension, BlockPos pos,
+                                   String partId, MaintenancePartState state) {
+        JsonObject data = partData(device, locationKey(dimension, pos), partId);
+        data.addProperty("condition", state.condition());
+        data.addProperty("level", state.level());
+    }
+
+    private static boolean save() {
+        Path temporary = FILE.resolveSibling(FILE.getFileName() + ".tmp");
         try {
             Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, GSON.toJson(root));
+            Files.writeString(temporary, GSON.toJson(root));
+            try {
+                Files.move(temporary, FILE, StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE);
+            } catch (IOException atomicMoveUnavailable) {
+                Files.move(temporary, FILE, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return true;
         } catch (IOException exception) {
-            // Keep the UI responsive if Android or the launcher denies config writes.
+            try { Files.deleteIfExists(temporary); } catch (IOException ignored) {}
+            return false;
         }
     }
 

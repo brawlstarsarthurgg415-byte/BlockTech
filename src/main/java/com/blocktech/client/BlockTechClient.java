@@ -13,16 +13,28 @@ public final class BlockTechClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (!world.isClient || !player.isSneaking()) return ActionResult.PASS;
+            if (!world.isClient) return ActionResult.PASS;
 
-            var block = world.getBlockState(hit.getBlockPos()).getBlock();
-            var id = Registries.BLOCK.getId(block);
-            if (!"blocktech".equals(id.getNamespace())) return ActionResult.PASS;
+            var blockId = Registries.BLOCK.getId(world.getBlockState(hit.getBlockPos()).getBlock());
+            if (!"blocktech".equals(blockId.getNamespace())) return ActionResult.PASS;
 
-            var item = Registries.ITEM.get(id);
+            if (!player.isSneaking()) {
+                // Using the computer normally wears its keyboard component by 2 points.
+                if ("computer".equals(blockId.getPath())) {
+                    DeviceMaintenanceStore.wear("computer",
+                        world.getRegistryKey().getValue().toString(),
+                        hit.getBlockPos(), "keyboard", 2);
+                }
+                return ActionResult.PASS;
+            }
+
+            var item = Registries.ITEM.get(blockId);
             if (item == Items.AIR) return ActionResult.PASS;
 
-            MinecraftClient.getInstance().setScreen(new DeviceScreen(id.getPath(), new ItemStack(item)));
+            MinecraftClient.getInstance().setScreen(new DeviceScreen(
+                blockId.getPath(), new ItemStack(item),
+                world.getRegistryKey().getValue().toString(), hit.getBlockPos()
+            ));
             return ActionResult.SUCCESS;
         });
     }

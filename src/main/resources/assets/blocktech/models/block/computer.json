@@ -1,9 +1,10 @@
 {
   "textures": {
-    "case": "blocktech:block/computer",
-    "screen": "blocktech:block/computer",
-    "keys": "blocktech:block/computer",
-    "particle": "blocktech:block/computer"
+    "case": "minecraft:block/light_gray_concrete",
+    "screen": "minecraft:block/light_blue_concrete",
+    "keys": "minecraft:block/gray_concrete",
+    "stand": "minecraft:block/iron_block",
+    "particle": "minecraft:block/light_gray_concrete"
   },
   "elements": [
     {
@@ -54,7 +55,7 @@
           "texture": "#screen"
         },
         "south": {
-          "texture": "#screen"
+          "texture": "#case"
         },
         "east": {
           "texture": "#case"
@@ -83,22 +84,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "south": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "east": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "west": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "up": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "down": {
-          "texture": "#case"
+          "texture": "#stand"
         }
       }
     },
@@ -115,22 +116,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "south": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "east": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "west": {
-          "texture": "#case"
+          "texture": "#stand"
         },
         "up": {
-          "texture": "#keys"
+          "texture": "#stand"
         },
         "down": {
-          "texture": "#case"
+          "texture": "#stand"
         }
       }
     },

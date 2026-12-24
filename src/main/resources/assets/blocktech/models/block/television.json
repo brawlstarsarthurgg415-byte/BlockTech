@@ -1,9 +1,9 @@
 {
   "textures": {
-    "case": "blocktech:block/television",
-    "screen": "blocktech:block/television",
-    "stand": "blocktech:block/television",
-    "particle": "blocktech:block/television"
+    "case": "minecraft:block/gray_concrete",
+    "screen": "minecraft:block/light_blue_concrete",
+    "stand": "minecraft:block/iron_block",
+    "particle": "minecraft:block/gray_concrete"
   },
   "elements": [
     {
@@ -54,7 +54,7 @@
           "texture": "#screen"
         },
         "south": {
-          "texture": "#screen"
+          "texture": "#case"
         },
         "east": {
           "texture": "#case"

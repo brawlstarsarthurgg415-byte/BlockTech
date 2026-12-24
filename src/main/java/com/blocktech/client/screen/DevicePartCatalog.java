@@ -3,21 +3,28 @@ package com.blocktech.client.screen;
 import java.util.List;
 
 public final class DevicePartCatalog {
-    public record Part(String id, String name, String description) {}
+    /** Normalized rectangle over the 3D preview; null means use the part list only. */
+    public record Hotspot(float x, float y, float width, float height) {}
+    public record Part(String id, String name, String description, Hotspot hotspot) {}
 
     private static Part p(String id, String name, String description) {
-        return new Part(id, name, description);
+        return new Part(id, name, description, null);
+    }
+
+    private static Part hit(String id, String name, String description,
+                            float x, float y, float width, float height) {
+        return new Part(id, name, description, new Hotspot(x, y, width, height));
     }
 
     public static List<Part> forDevice(String device) {
         return switch (device) {
+            // The computer is the first complete interactive maintenance workbench.
+            // Hotspots correspond to the visible parts of models/block/computer.json.
             case "computer" -> List.of(
-                p("processor", "Processador", "Unidade principal de processamento."),
-                p("memory", "Memória RAM", "Capacidade de executar aplicativos."),
-                p("storage", "Armazenamento", "Espaço para arquivos e programas."),
-                p("display", "Tela", "Componente visual do computador."),
-                p("cooling", "Refrigeração", "Mantém a temperatura do sistema."),
-                p("network", "Rede", "Conexão de rede do computador.")
+                hit("display", "Tela", "Painel frontal de exibição.", 0.31f, 0.23f, 0.39f, 0.32f),
+                hit("case", "Gabinete", "Estrutura e placa principal do computador.", 0.29f, 0.42f, 0.43f, 0.31f),
+                hit("stand", "Suporte", "Base e coluna que sustentam o monitor.", 0.40f, 0.66f, 0.20f, 0.23f),
+                hit("keyboard", "Teclado", "Periférico de entrada; sofre desgaste ao usar o computador.", 0.24f, 0.72f, 0.52f, 0.22f)
             );
             case "television" -> List.of(
                 p("panel", "Painel", "Tela principal da televisão."),
@@ -32,43 +39,43 @@ public final class DevicePartCatalog {
                 p("color_ink", "Cartucho colorido", "Reservatório substituível de tinta colorida."),
                 p("printhead", "Cabeçote", "Distribui a tinta durante a impressão."),
                 p("nozzle", "Bocal", "Ajusta a precisão e a qualidade da impressão."),
-                p("waste_sponge", "Espuma absorvente", "Armazena o excesso de tinta e precisa ser substituída."),
+                p("waste_sponge", "Espuma absorvente", "Armazena o excesso de tinta."),
                 p("paper_roller", "Rolo de papel", "Conduz as folhas pelo mecanismo."),
                 p("feed_motor", "Motor de alimentação", "Move o papel durante a impressão.")
             );
             case "smart_fridge" -> List.of(
-                p("compressor", "Compressor", "Sistema de refrigeração da geladeira."),
+                p("compressor", "Compressor", "Sistema de refrigeração."),
                 p("thermostat", "Termostato", "Regula a temperatura interna."),
-                p("door_seal", "Vedação", "Ajuda a manter o ar frio dentro da geladeira."),
+                p("door_seal", "Vedação", "Ajuda a manter o ar frio."),
                 p("water_filter", "Filtro de água", "Filtra a água do dispensador."),
                 p("cooling_sensor", "Sensor térmico", "Monitora a temperatura interna.")
             );
             case "smart_stove" -> List.of(
-                p("heating", "Aquecimento", "Módulo de aquecimento do fogão."),
-                p("thermostat", "Termostato", "Regula a temperatura de preparo."),
+                p("heating", "Aquecimento", "Módulo de aquecimento."),
+                p("thermostat", "Termostato", "Regula a temperatura."),
                 p("control_board", "Controladora", "Gerencia os modos do aparelho."),
-                p("safety_sensor", "Sensor de segurança", "Monitora o funcionamento do aparelho.")
+                p("safety_sensor", "Sensor de segurança", "Monitora o funcionamento.")
             );
             case "smart_washer" -> List.of(
-                p("motor", "Motor", "Move o tambor da lavadora."),
+                p("motor", "Motor", "Move o tambor."),
                 p("drum", "Tambor", "Compartimento das roupas."),
                 p("water_pump", "Bomba de água", "Move a água durante os ciclos."),
                 p("inlet_valve", "Válvula de entrada", "Controla a entrada de água."),
-                p("filter", "Filtro", "Retém resíduos do processo de lavagem."),
-                p("controller", "Controladora", "Gerencia os ciclos de lavagem.")
+                p("filter", "Filtro", "Retém resíduos."),
+                p("controller", "Controladora", "Gerencia os ciclos.")
             );
             case "farm_robot" -> List.of(
                 p("battery", "Bateria", "Reserva de energia do robô."),
                 p("drive", "Locomoção", "Módulo de movimentação."),
-                p("sensor", "Sensor", "Detecta o ambiente de trabalho."),
+                p("sensor", "Sensor", "Detecta o ambiente."),
                 p("tool_mount", "Ferramenta", "Define a tarefa agrícola equipada."),
-                p("cargo", "Compartimento", "Armazena os itens coletados."),
+                p("cargo", "Compartimento", "Armazena itens coletados."),
                 p("controller", "Controladora", "Executa a rotina configurada.")
             );
             case "house_mapper" -> List.of(
-                p("scanner", "Scanner", "Captura os blocos dentro da área selecionada."),
-                p("range", "Alcance", "Define a distância máxima de mapeamento."),
-                p("calibration", "Calibração", "Melhora a precisão das medidas."),
+                p("scanner", "Scanner", "Captura os blocos da área selecionada."),
+                p("range", "Alcance", "Define a distância de mapeamento."),
+                p("calibration", "Calibração", "Melhora a precisão."),
                 p("storage", "Memória do mapa", "Guarda os dados do levantamento.")
             );
             case "smart_home_panel", "house_linker" -> List.of(
@@ -82,7 +89,7 @@ public final class DevicePartCatalog {
                 p("sensor", "Sensor principal", "Componente responsável pela detecção."),
                 p("range", "Alcance", "Distância de detecção configurável."),
                 p("controller", "Controladora", "Processa os dados do sensor."),
-                p("wireless", "Comunicação", "Envia alertas ao painel da casa."),
+                p("wireless", "Comunicação", "Envia alertas ao painel."),
                 p("power", "Alimentação", "Energia do aparelho.")
             );
             case "smart_bulb" -> List.of(
@@ -95,7 +102,7 @@ public final class DevicePartCatalog {
                 p("controller", "Controladora", "Gerencia as funções do dispositivo."),
                 p("power", "Alimentação", "Fornece energia ao dispositivo."),
                 p("wireless", "Comunicação", "Conecta o dispositivo ao painel."),
-                p("sensor", "Sensores", "Monitora o funcionamento do dispositivo.")
+                p("sensor", "Sensores", "Monitora o funcionamento.")
             );
         };
     }
